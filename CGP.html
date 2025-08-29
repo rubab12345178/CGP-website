@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+          <meta charset="UTF-8" />
+         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <title>Campus Guide Pakistan</title>
+            <style>
+                *{
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                body{
+                    background-color: #f5f5f5;
+                    font-family: 'Segoe UI', Verdana, sans-serif;
+
+                }
+                .loader{
+                   position: fixed;
+                   top: 0;
+                   left: 0;
+                   width: 100%;
+                   height: 100%;
+                   background-color: white;
+                   display:flex;
+                   align-items: center;
+                   flex-direction: column;
+                   justify-content: center;
+                   z-index: 999;
+                   animation: fadeOut 1s ease 3s forwards;
+                }
+                .spinner{
+                    width: 50px;
+                    height: 50px;
+                    border: 5px solid #ccc;
+                    border-top: 5px solid #ff6600;
+                    border-radius: 50%;
+                   animation: spin 1s linear infinite;
+                }
+                .loader p{
+                    margin-top: 15px;
+                    font-size: 16px;
+                    color: #ccc;
+                }
+                @keyframes spin{
+                    0%{transform: rotate(0deg);}
+                    100%{transform: rotate(360deg);}
+                }
+                @keyframes fadeOut{
+                    to{
+                        opacity: 0;
+                        visibility: hidden;
+                    }
+                }
+                .content{
+                    opacity: 0;
+                    animation: showcontent 1s ease 3.1s forwards;
+                }
+                @keyframes showcontent{
+                    to{
+                        opacity: 1;
+                    }
+                }
+                .topnav{
+                    background-color:#00b4d8;
+                    color: white;
+                    padding: 20px 40px;
+                    display: flex;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    position: sticky;
+                    top:0;
+                    z-index: 999;
+                    animation: 1.5s ease-in-out;
+                }
+                .links a{
+                    margin-left: 20px;
+                    color: white;
+                    text-decoration: none;
+                    font-weight: bold;
+                    font-size: 16px;
+                    transition: colr 0.6s ease;
+
+                }
+                .links a:hover{
+                    text-decoration: underline;
+                    color: #18118e;
+                }
+                .section{
+                    padding: 60px 40px;
+                    text-align: center;
+                }
+                .hero{
+                    background-color: #caf0f8;
+                    
+                }
+                .courses,.tutors,.reviews,
+                .tutor-massage,.about,.contact,.footer{
+                    background-color: white;
+                    margin: 20px 0;
+                }
+                .flex-cards{
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 24px;
+                    margin-top: 30px;
+                    text-align: center;
+                }
+                .cards{
+                    background-color: #f1f1f1;
+                    padding: 16px;
+                    border-radius: 10px;
+                    width:250px;
+                    text-align: center;
+                    box-shadow: 3px;   
+
+                }
+                .cards:hover{
+                    box-shadow: 0 5px 15px
+                     rgba(0,0,0, 0.1);
+                    
+                }
+                .cards img{
+                    width: 100%;
+                    height: 160px;
+                    border-radius: 8px;
+                    margin-bottom: 10px;
+                }
+                .reviews{
+                    background-color: #f1f9ff;
+                    padding: 40px;
+                    transition: background-color 0.3s ease;
+                }
+                .reviews h2{
+                    color: #0077b6;
+                    margin-bottom: 30px;
+                }
+                .reviews .cards{
+                    background: #e0f2ff;
+                    border: 1px solid #90e0ef;
+                    font-style: italic;
+                    transition: transform 0.3s ease;
+                    box-shadow: 0.3s ease;
+
+                }
+                .cards:hover{
+                    transform: translateY(-8px);
+                    box-shadow: 0 2px 10px rgba(75, 123, 150, 0.2);
+                }
+                .reviews.stars{
+                    color: #fcbf49;
+                    font-size: 18px;
+                    margin-top: 10px;
+                    transition: color 0.3s ease;
+                }
+                .reviews.stars:hover{
+                    color: #ff9800;
+                }
+                .reviews strong{
+                    display: block;
+                    margin-top: 10px;
+                    color: #023e8a;
+                    font-style: normal;
+                }
+                .tutor-massage{
+                    background: #e0f7fa;
+    
+                }
+                .Massage-box{
+                    max-width: 600px;
+                    margin: auto;
+                    font-size: 18px;
+                    padding: 30px;
+                    background-color: white;
+                    border-radius: 10px;
+                    box-shadow: 0 0 10px rgba(0,0,0, 0.4);
+                 margin-top: 30px;
+
+                }
+                .Massage-box:hover{
+                transform: translateY(-9px);
+                }
+                .contact{
+                    background-color: #ffffff;
+                    border: 2px solid #00b4d8;
+                    padding: 40px;
+                    max-width: 700px;
+                    margin: 0 auto 40px auto;
+                    border-radius: 10px;
+                    box-shadow: 0 0 15px rgba(0,180,216, 0.2);
+                    font-size: 18px;
+                    line-height: 1.6;
+                }
+                .contact h2{
+                    margin-bottom: 20px;
+                    color: #0077b6;
+                }
+                .contact p{
+                    margin: 10px 0;
+                    font-weight: 500;
+                }
+                .contact:hover{
+                    transform: translateY(-10px);
+                }
+                .footer{
+                    background-color: #0077b6;
+                    color: white;
+                    text-align: center;
+                    padding: 30px;
+                    font-size: 16px;
+                }
+
+
+            </style>
+
+    </head>
+    <body>
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>loading Campus guide pakistan....</p>
+        </div>
+            <div class="content>" >
+                                     <!----header---->
+        <header class="topnav">
+            <h2>Campus<br> Guide Pakistan</h2>
+
+            <nav class="links">
+                <a href="#">Home</a>
+                <a href="#">Coures</a>
+                <a href="#">Tutors</a>
+                <a href="#">About</a>
+                <a href="#">contact</a>
+            </nav>
+        </header> 
+                                     <!----main----->
+             <main class="main">
+                <section id="hero" class="section hero">
+                    <h2>Welcome to Campus Guide Pakistan</h2><br>
+                    <p>"your gateway to quality education and tutoring<br>
+                    campus Guide Pakistan helps students choose the right<br>
+                course,connect with best tutors,and achieve academic<br>
+            excellence across pakistan."</p>
+                </section>
+                <section id="courses" class="section courses">
+                    <h2>Our courses</h2>
+                    <div class=" flex-cards">
+                        <div class="cards">html & css</div>
+                        <div class="cards">JavaScript</div>
+                        <div class="cards">web development</div>
+                    </div>
+                </section>
+                <section id="tutors" class="section tutors">
+                    <h2>Meet our Tutors</h2>
+                    <div class="flex-cards">
+                      <div class="cards">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iI
+                        iAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAsAMBEQACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABAYDBQcCAQj/xAA7EAABAwMCAwQIBQIGAwAAAAABAAIDBAURBiESEzEHQVFhFCIycYGRobEVQlLB0SNTFnKCouHwM1Ri/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECBAMFBv/EADARAAICAQQBAgQFAwUAAAAAAAABAgMRBBIhMUEFEyIyUXEUYYGRobHh8CNCwdHx/9oADAMBAAIRAxEAPwDtqkgIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgBOFAKvfdfadskroKitE1S3rDTN5jmnzxsPcTla6dFfaspcFlFs1dv7WNO1dS2GcVNIHHAlmYOAe8g7Bdp+maiMcrD+xLg0fLh2s6dpal0MDaqra04MsMfqn3Z6qYel3yWXhf1Cg2bmx65sF7kbDTVnKnf7MVQOAuPgD0J8gcrhdo76lmUeCHFosgWQqFICAIAgCAIAgCAIAgCAIAgCAIAeigHJdea2luFVNZ7NVOhooCWVdXGcOld3sYe4DvK9bSaVRSssXPhF4/UoRt1GyB22Acl73Zy1vXA8/Nen70s8F9xq5qdzZHOLeFpjMjfIdwXZW8E7jBEwycQb+Vpd8lLngbiXb6P0uln5byJWEYHj4fv9FSdmHyMnTOzvXk9PU09nv8AUulp6jDaKsl6td/befftk968nWaSMk7Ku/K/6OcsHW15JQIAgCAIAgCAIAgCAIAgCAIAgOWdpfaQKAz2WwvD6oZjqaobthJ/K3xd59y16Wj3J5l0V3LODk8U7WCOEbNZu/f2ivZb8lsn2a4OkZK3fhI4Rnv8SoxjAyZKqrbLSPxsfZHz/wCFCeGTuIVHLwVDSehyD8RhdHLKG4y26q9GnPUNdsf2VZPKGSbU1MVRA6ItAc4ccZHj71RPDyRk6f2a9pH4g+Cz6hcG1TvUpqvo2fHRrvB30K8nVaf25Zj0VU03t8nUlkLBAEAQBAEAQBAEAQBAEAQFH7UtVTWS2xW21uAutxJZE7+0z8z/ANh8+5dtPS7rFFHO2xVwbZxrUFujttnt3LkEnNe50hPUuwNz57r37Yxpiq0v7nnaWUpzlZJ9lf4s7ndZ9xu3HvhfyDMATG14YT4EgkD/AGlQ7FnHklPKyeOPI67furbiNw4u7vTcNx7e2QQRzFpEbnFrT4kYz9wo9xZ2onLxk88wgDBxw9PJNxG4sNgtsVzstwMkgYY5GujI6h+OoPwC0VRV0HU1/Yw6qUoWRtT6X7nYuyzVM18tstuujwbrb8MlP95n5X+/uPz714GopdVjiz0KrFZFNF5XE6hAEAQBAEAQBAEAQBACcDJ6d/kgODTVseodY3S81LzyC80tN4NY3YfAnJ+JX0HptLjW7F2YdR8bwQ9S2StrKZkNDDLUyMk42sibklvQ/cLR6hdX7O+TxhnOmie7EVk0OktP/i97NJXvFPFT+tUxyu5cmBnLQDg5238PkvC1OplXVurWW+jfpdPvsxPpF7rqPSdBb5bWymnlp5JBKX0r+Zlw6HIdlYaq9ZZNW5xJccrH8HqNUKOzbwY6bSOmL/RUrKGoqqfkB7QziDJXDOSXBwJxk7FRZqNZppyc0nn9v4K/hqLIpLjAqdJaX09Q1UVfPV1BqOAcOQ6VoBJBaGgEDPUpXfrNVNOGFj9h+H09UWu8mSho9I11uhtklJLDTQPdIx9U/l4J6niLs7/96Kba9bXJ2p5k/pz/AMExjRKPt7eCiar06+03wUlCRUxVB4qaOB3Nfwno0gZOd9vEfFbtPqXOvdPjHeTy9Rp9lmIcpm/01Za6jpXQ1sEtO90hkeyRuOEYAH2XvaC2Hs74vOTDfRLdiXBLhrY9O6xtd4pHnkcwU1WR0dG/bf44PwCzep0OVasfZ00/wPad5BBAIOQvnzcEAQBAEAQBAEAQBAEBp9Y1zrZpO8VsZxJBRSujz+rhPD9cKV2Di2mqakistNTvyyTgDuLu33+6+u08Z1Ux29GfZu5LNp2aWiuLaed2Ypm8DX92e7f4LzvXKFqNK5RXMXk2aL/Tt58mLUNDG8XyV9MyQVdsc7mObnhkhLgD5EteD8F8vo7nF1tPqRvvrUZSaXaNjru2XCut1PHpyipS+T/yODWMLQcYcCevf5+RWnSauuqT95v+ThbVZJJwPdbbIXVVipqmNnMHMMzof6ZeRGQTluDjJCyw1M1Cxp8eM8+TvKCbjF/5wZ7Xb6aCsvNPDDG6QtikiM39QtJYR1dk4yFf8VJ1wcnxz/UpKv45KJB0laLlBNcJb7SU0cL5G+jRYY7gAzl2R47HHkra7VwscVS3n9f0GmrnBP3CHpikYW2eWKnZG2C3MIe1mOKSZw4j5kNZ/uVNdc5Tnl5zL+F/6X08E5KTXSPeoZ5a65vip3AQxNDC/uJ6n74X0/otH4fSJz+Z8nnaz/Ut48cFa1JT0slkqaeMl8pZni8xuvR1ClZTLPRldeOTtOjq51y0nZ62UgyzUcTpCP18I4vrlfIvhtGg3CgBAEAQBAEAQBAEAQFX7UAToC9gf+vv7uIZ+ivX86Il8pyy2y0rrdTtlY4O4B67V9hSp7IuL8I6xr4RKZxx708rZWfpJ3Vntl8yJ2G5t+opzUxQVrmch2Wycxm5zt1/leDrPQ6fbnOhPd2ueP2NcLZZSl0bgaaszRwsoWtaNg1sjwAPIB2wXyj1Fr8ndUQM9LaqK3vM1FRsEpHDxFxLseALicBUldOSw2XhVCL4PtXaqKve2atpGPlDeHi4iHBvXGRj5JC2cFiLIlVCTyyO7TdnLSHUTC09Q6R5B94z0V1fb4ZV0Q+n8mlr9Qzc6SCicwQN9SMRs3DenXuX1uj9EqUI2XpuXby/JnnbPmMeEah/E8D0iVsTP0DwXuxxHiKM2wi3GWlFvqGQsPEWHL3e5UtU9knL6FZQwmzqfZeCOz+ycWd6fIz4Fxx9F8dZ8zOS6LQqkhAEAQBAEAQBAEAQGs1PbzddOXS3t2dU0ksbSe5xaQD88KU8PI8HDdNVcktmgZ6MJCwFrw5vrNI2wvrNK4zpi8mzTx3Vpk5xjJJNPJGf/la8v6nb22YqioZDC58sjyxu5EjMp+YcccstWir+2521wkDmiCXkhz/cCM/P6L4b17T10alOHG5Zf3O9Et8XgsU0LXjijawPPeQd/kvEOyeOz7DC1m7mt4+9wHT5oG8lb1tf2W23MEeXNnkMRc3r0ycfv717noOnru1EpT52rK+5xveyPPkq0E7J4WSRyP5bhkBjML7j8zgoZWUZWmMHLaaR58XKG2/JPtsgalrHxWadopgzjAYzhb6zidsLNqmoUylkz6iO2tnc9MUH4Xpy128+1TUkUTj4kNAJ+a+SfZkXRs1ACAIAgCAIAgCAIAgB6KAcH1FQP0xrWuo+MQ0le70qmkds3Dt3DPkc/TxXu+l6iOHXL/MGnS2KMnCXT5IlRd6KnB5l1Y8jq2Ecf2Xpy1NS8GiWqoj5NJdL9T1cJp4eeQ5wy+TAGFSOrhKWMYM8tbCfwpGOxXuqslXzqfhex+BNDJ7MjfA+B81z1ukq1deyf7/QvXY65ZidV05dKO+0rpLXVSxPZjmwP9Yxn+PNfD6zQWaSe2XXh/U9CvUxs8cnzUl2orHTtfcquWeWQHk0zNjJj7DzU6LQWaue2PXkT1Ma+lycqvl5qb3Wc+qw1rRwxQs9mIeA/nvX3Gj0lWkr2V/qedObseWzPbL9T00Laeo57eDPrx7j5K71cIvGCI62EHtkjdU92oqjHKurGuPRsvqfddFqapGiOqpn0yTp2hk1NragoS4TUlAfSqp4OWgD2W58ScfDJ7l5nqmojhQiZdVNSkox6R3kdF4RnCAIAgCAIAgCAIAgCAICqdo+km6ssRigDG3GnPMpZHdM97T5EbeRwVeueyWSs4qSwfm+aCanqJaeqidFPC4skjeMOY4dQV69bU1lHFR8M8FgIXTaTtPvPIjOfbG2V3Vz24fZ33vaTrFeLjYZzUW6fludjjY5oLXgdxCxXaWu9YsWStc51vMT5fbvcL5UiquM/MkZngAbhsYPUAeCU6auiOK0LJzslmTIXN4mADZx2z+62u5uGPJbe8ANz0C4bDhsPUUEtRPFT00TpaiVwZHEwZc9x6ABc7JRrWWQ4+EfpDs40kzSdiEMpa6vqDzKp46Z7mjyA28zkryLJ75ZO0I7VgtaoWCAIAgCAIAgCAIAgCAIAgKN2hdnlNqhhrqFzKW7sbgSkepMB+V/7HuXWq2Vbyiso55OE3S2V9lrDR3ilkpanfDXjZ3+UjYjzC9enUwsXJVPHzEF8Ti7YbHzWnZno6bTIW+rjxVtnBO0FuybBtMbIyDkjAHiq7MdkbSba7ZXXqs9DtFLJVVG2WsGzQe9xOwHvKz3aiFa4KN+Ind+zzs9ptLsFbWuZVXV43kHsQj9LP3PevHtulY+SYxwXlciwQBAEAQBAEAQBAEAQBAEAQAjy2QEK62i3XilNNdKKGqhP5ZWZx5g9QfMInjoNZOeXjsZtcznPtFwqaHriOQc5g+ZB+q016u2Hkrsx1wVup7G9SsdilrrTMz9Uj5Iz8uE/daV6jNE/H9T5T9jmpZH4qK+0ws/VG+SQj4cA+6P1KY+P6lls/YxbIHNferjU1zh1jjHKYfkSfqs09XbPyRtz2dDtNot9npBS2qihpYB+SJuM+Z8T5lZm89lsE3GwGEA3QBAEAQBAEAQBAEAQBAEAQFD7X66st9loZ7fVTU0vpY9aKQs4vVJwcdR5LboYRnY1JZ4NGnipSaZoH6jqLtqaCppqqpipp7DJKadkzgxkoa/Ow24gR1x3BdfYUKmmudxf21GHK5yYdIU89dpmovM+p7r6dBDUFtIa8lruFjsEtJz35z5BW1OI2e2oLHHOBbiMtqXBqqee5waK/xJHqe6srI6vlNgkq3OjeAf0knPxyF2cYO/2tiw19Dq1H3Nm3g2s8ly1Br2noH3i5UDKihjmc2lqHM4XckOOBnAyVyShVp3Panz5+5zSjGvOM8mOk1Ddp+zbUzKi4VLqigkY2GqErhKAXAe0Dn696531QV0Glwyt0IqSx5NVa7jdbZ/hKvoNT3GvrLpPy6m2z1Rma1vGBnhOcDHjv356qsoxe9OOMdHBpJsz1lRddT3vWdVLfLlRsscUz6WGkqHMZ/Tc4DIHjwbnrv12UYjXCPw5yMJJcGKLU15htOldVVVfWyQw1L6OvjbK7gma12Q5zc4LuEuGSNyB4I6ob5VpfYnZltF67JJq66Ud0vtbV1U0dbWPFNHNK5zY42k+y0nA3JG3guF6UWorwVksPBflwKhAEAQBAEAQBAEAQBAEBQO2IA2q1BwyDcGAg9CCCtuh+aX2NGn+Z/YptNaTY9eXS3gf0m0VS+HP9t0ZI+XT3grXOz3NPGT+qO0pbq0/wAyVoUaej0jWzzT0jb7JTVUbWulAkc3gOAG56YCpq3b7qX+3gi9S3/kVxltgp9KWnULYWuliuLo5+IZD2jDmgjw9Uj/AFFapSbunV9UdnlzcPyLfU3SgpO14XCpqI6ejNG0iR5AaA6DYLHGEpaPall5OCi3ThLyaO2tcezbWVSAeVLMzgcRji9cfyr6ji6uPnAvfxRRpZ57bbrBpes0xO1uqDKRO2ncS9+ScB48SeEY7wSqJTcpqfynF5yzbW+sprRdO0mmuc8dNPUw1LIGSu4TK5znloaD1JDmn4qkouca9qKtZSwSKWk4ewGpfUREE1XNiJ8Oa1ufujedVwTu+M6f2bwxwaDsTYmBjXUbHkDvc4cRPxJJ+Kx2vNjZzznllkXMgIAgCAIAgCAIAgCAIAgI1db6O4MYyupoqhrHcbBI3Ia7xCmMnHlMlSa6I1TTWuWqM9RTQyVLGGEvMRc/hP5emcEd3gilJLCY3PGCGyxaahDZYrZRNOMNc2AZ3HTp3g/VXd1rWHJlnZJ+SQLVZPw9lF6BT+hSSBzYWweoX+OMbdO9V9ye7dnkjc85yYJrNpyXhknttHIRiMEwcRAbtjpsBt5KytsXUmSpyXTJc1Lafw40MtPTmicS0wcscBw4AjH+bCpuec55K5b7MFtslgpKnm262UcM7ADzIoACB5HCOUn2xlni4WXTl4qY57hbaOsnOzJJIOI4wD1x4EKVOS4TBKdDa7jQsoX08U1G9vqwOh9TDSO4jAxsoTaeUCbS00NHTRU1LEyGCJoZHGwYa0DoAPBRlvlkGVAEAQBAEAQBAEAQBAEAQBAY308TyS5p4iQchxByNuo6IDGaKnOMxk4AGC8428s+SAyNgjayNgbhsfsDJ22wgMXoFLwcAiw09Q1xGdgO4+Q+SA9+iQbepsCXAFxxknJ2z4hAIKWGnOYmlvqhu7idh06lAeWUVPGWFkfDwezhx22A+wCA+xUcEJYYo+HgBDcOOAD1QGdAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQH/9k=">
+                        Sir Zain-management team</div>
+                    <div class="cards">
+                        <img src="https://img.freepik.com/free-photo/pretty-smiling-lady-transperent-glasses-wide-smile-white-shirt-with-headset-isolated-white_231208-6419.jpg?ga=GA1.1.1675935293.1749132525&semt=ais_hybrid&w=740&q=80">
+                        Mam Sawera Nadeem -tutor</div>
+                     <div class="cards"> 
+                        <img src="https://c8.alamy.com/comp/2E2PMN6/vector-logo-of-a-tutor-educational-courses-2E2PMN6.jpg">
+                        Mr.sana ul mustafa-management team</div>
+                    </div>
+                </section>
+                <section id="reviews" class="section reviews">
+                    <h2>Student Reviews</h2>
+                             <div class="flex-cards">
+                        <div class="cards">
+                            
+                        <p><q>CGP helped me choose the right course and amazing Tutors!</q></p>
+                           <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <strong>-hina,lahore Pakistan</strong>
+                        </div>
+                        <div class="cards">
+                            <p><q>CGP helped me choose the right course and amazing Tutors!</q></p>
+                           <div class="stars">⭐⭐⭐⭐</div>
+                            <strong>-Rubab,Faisalabad Pakistan</strong>
+                        </div>
+                        <div class="cards">
+                         <p><q>CGP helped me choose the right course and amazing Tutors!</q></p>
+                           <div class="stars">⭐⭐⭐⭐⭐</div>
+                         <strong>-Khizra,lslamabad Pakistan</strong>
+                        </div>
+                    </div>
+                </section>
+                <section id="tutor-massage" class="section tutor-massage">
+                    <h2>Massage from our Tutors</h2>
+                    <div class="Massage-box">
+                        <p>
+                            <q>At Campus Guide Pakistan,we believe every student has potential.
+                                   our mission is <br> to guide, mentor,and motivate learners  to achieve theor goals. <br>
+                                   lets build your future togather! 
+                            </q>
+                        </p>
+                        <strong>Ms.Sawera,Lead Instructor</strong>
+                    </div>
+                </section>
+                <section id="contact" class="section contact">
+                     <h2>Contact us</h2>
+                     <p>Email:<a href="mailo:support@campusguide.pk">support@campusguide.pk"</a>
+                     | phone:+92 1234567</p>
+                     <p>Location:office #123,2nd floor,ABC plaza,Faisalabad,Pakistan</p>
+                </section>
+                           <!------footer------>
+                <footer class="footer">
+                    <p>&copy;2025 campus guide pakistan. All rights reserved.</p>
+                </footer>
+             </main>
+            </div>
+    </body>
+</html>
